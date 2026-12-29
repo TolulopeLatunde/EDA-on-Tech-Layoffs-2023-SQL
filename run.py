@@ -4,7 +4,7 @@ from pathlib import Path
 def run():
     with duckdb.connect() as db:
         source = Path(__file__).parent / "Tech Layoffs_Cleaned.csv"
-        db.read_csv(str(source), all_varchar=True, nullstr=["","NULL","null"]).create_view("raw")
+        db.execute("CREATE TABLE raw AS SELECT * FROM read_csv(?, all_varchar=true, nullstr=['', 'NULL', 'null'])", [str(source)])
         db.execute('''CREATE TABLE cleaned AS SELECT company, industry, try_cast(total_laid_off AS BIGINT) total_laid_off, coalesce(try_cast("date" AS DATE),cast(try_strptime("date",'%m/%d/%Y') AS DATE)) event_date FROM raw''')
         db.execute((Path(__file__).parent / "analysis.sql").read_text())
         assert db.execute("SELECT count(*) FROM monthly").fetchone()[0]>0
