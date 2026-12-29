@@ -1,8 +1,16 @@
-# EDA-on-Tech-Layoffs-2023-SQL
+# Technology layoffs | Workforce trend analysis
 
-This repository contains queries used to perform **Exploratory Data Analysis (EDA)** on the Tech Layoffs 2023 dataset in MySQL Server. The analysis includes various statistical and descriptive techniques such as calculating sums, maximums, minimums, percentiles, and variations, as well as grouping, ordering, and ranking the data. The dataset includes the following fields: Company, Location, Industry, Total Laid Off, Percentage Laid Off, Date, Stage, Country, and Fund Raised.
+Portfolio study of reported technology layoffs, not a complete census of employment losses.
 
-Files:
-  1. Tech Layoffs_Cleaned.csv (layoffs_staging2)
-  2. Tech Layoffs EDA SQL.sql
-   
+## Run locally
+```sh
+python -m pip install -r requirements.txt
+python run.py
+```
+The new DuckDB script reads the existing CSV without credentials. Original MySQL scripts and datasets are retained.
+
+## Method
+Aggregate reported counts by year-month and industry, calculate cumulative totals using window functions, and expose event counts and count coverage. Reconcile monthly totals to dated source records. Do not sum percentages or treat missing counts as zero.
+
+## Limitations
+Source provenance and completeness require verification. Reported layoffs are not a population-adjusted rate. Missing data, duplicate reporting and changing coverage can distort comparisons. No causal or current labour-market claims are made. Automated validation is configured; check workflow results.
