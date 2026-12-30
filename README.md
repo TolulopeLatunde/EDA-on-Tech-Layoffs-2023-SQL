@@ -1,6 +1,6 @@
 # Technology layoffs | Workforce trend analysis
 
-I used SQL to explore when reported technology layoffs rose or fell and which industries accounted for those changes.
+This SQL analysis tracks when reported technology layoffs rose or fell and which industries accounted for those changes.
 
 ## Run locally
 ```sh
