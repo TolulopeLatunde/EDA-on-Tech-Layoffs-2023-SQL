@@ -1,16 +1,16 @@
 # Technology layoffs | Workforce trend analysis
 
-Portfolio study of reported technology layoffs, not a complete census of employment losses.
+I used SQL to explore when reported technology layoffs rose or fell and which industries accounted for those changes.
 
 ## Run locally
 ```sh
 python -m pip install -r requirements.txt
 python run.py
 ```
-The new DuckDB script reads the existing CSV without credentials. Original MySQL scripts and datasets are retained.
+Run the current workflow in DuckDB using the CSV in the repository. The original MySQL work is also available.
 
 ## Method
 Aggregate reported counts by year-month and industry, calculate cumulative totals using window functions, and expose event counts and count coverage. Reconcile monthly totals to dated source records. Do not sum percentages or treat missing counts as zero.
 
 ## Limitations
-Source provenance and completeness require verification. Reported layoffs are not a population-adjusted rate. Missing data, duplicate reporting and changing coverage can distort comparisons. No causal or current labour-market claims are made. Automated validation is configured; check workflow results.
+These totals describe the records in the dataset. Missing values, repeat reports and changes in coverage can affect comparisons, and the source coverage needs verification. The dataset does not give a workforce denominator for calculating layoff rates.
